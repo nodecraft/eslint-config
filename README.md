@@ -187,6 +187,32 @@ Enabling it on an existing codebase rewrites every deep import on the first `esl
 | `imports` | `package.json` `imports` | A mapping in the same shape as the `imports` field, used instead of the one in `package.json`. Targets are relative to the nearest `package.json`, so this is where aliases only a bundler or `tsconfig.json` knows about (like `@/*`) go. |
 | `conditions` | `['import', 'default']` | Conditions used to pick a target from conditional mappings, in Node's first-match order. |
 
+### `nodecraft-stylistic`
+
+Wrappers around `@stylistic/eslint-plugin` rules where its autofix needs a nudge. Enabled from `configs.base` in place of the rule it wraps.
+
+#### `list-style`
+
+`@stylistic/list-style` decides a list's layout from its first item: on the bracket line means every item joins that line, on its own line means every item gets its own line. So a hanging list, with its first item on the bracket line and the rest wrapped, gets collapsed into one long line:
+
+```js
+logger.info('Synced %d items in %dms',
+	items.length,
+	elapsed);
+```
+
+The wrapper reports that list once, at the opening bracket, and its fix moves the first item down. The next fix pass then expands every item, so `--fix` ends up with:
+
+```js
+logger.info(
+	'Synced %d items in %dms',
+	items.length,
+	elapsed,
+);
+```
+
+A call that ends in a callback or object (`fn(a, () => {`) isn't hanging, since the break is inside the last item, so it's left as it is. Everything else is reported exactly as `@stylistic/list-style` reports it, and it takes the same options.
+
 ### `nodecraft-vue`
 
 Our own Vue rules, for things `eslint-plugin-vue` doesn't cover. Included automatically in `configs.vue3`, but you can also import the plugin directly:
