@@ -137,6 +137,9 @@ export default {
 		// require `inheritAttrs: false` when `$attrs` is bound explicitly, to avoid duplicate attributes
 		'vue/no-duplicate-attr-inheritance': 'error',
 
+		// disallow deprecated HTML elements such as `<center>` and `<marquee>`
+		'vue/no-deprecated-html-elements': 'error',
+
 		// prefer `useTemplateRef()` over a matching `ref()` binding
 		// Warn-only: not auto-fixable, and every existing string-ref call site needs converting
 		'vue/prefer-use-template-ref': 'warn',

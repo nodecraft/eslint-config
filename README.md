@@ -73,16 +73,6 @@ Be sure to also install the following optional peer dependencies:
 - `eslint-plugin-vue-a11y`
 - `vue-eslint-parser`
 
-`eslint-plugin-vue` 10.12.1 and earlier only declare peer support for `@stylistic/eslint-plugin` up to v5, so `npm install` fails with `ERESOLVE` until a release with v6 support ships. Add an override to your `package.json` in the meantime:
-
-```json
-"overrides": {
-	"eslint-plugin-vue": {
-		"@stylistic/eslint-plugin": "$@stylistic/eslint-plugin"
-	}
-}
-```
-
 ### TypeScript
 
 If your application uses TypeScript, instead of extending `configs.base`, extend `configs.typescript`. Also ensure you install the following optional peer depenendies:

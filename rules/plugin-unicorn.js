@@ -538,8 +538,8 @@ export default {
 		'unicorn/no-unnecessary-nested-ternary': 'error',
 
 		// Disallow parameters that receive the same value at every call
-		// Flags flexibility nothing uses, but its fix rewrites signatures and many hits are test helpers
-		'unicorn/no-unnecessary-parameters': 'warn',
+		// Its autofix inlines values as `(void 0)` and moves defaults into the body, and `--fix` applies it even at warn
+		'unicorn/no-unnecessary-parameters': 'off',
 
 		// Enforce the use of built-in methods instead of unnecessary polyfills
 		'unicorn/no-unnecessary-polyfills': 'error',
