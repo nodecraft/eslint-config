@@ -149,6 +149,10 @@ export default {
 		// Disallow bitwise operators where a logical operator was likely intended
 		'unicorn/no-accidental-bitwise-operator': 'error',
 
+		// Disallow adjacent plain block comments that can be merged
+		// Merges unrelated one-line notes such as attributions and generated-file headers
+		'unicorn/no-adjacent-block-comments': 'off',
+
 		// Disallow anonymous functions and classes as the default export
 		// module.exports = function(app) {…} is our standard module shape
 		'unicorn/no-anonymous-default-export': 'off',
@@ -219,6 +223,10 @@ export default {
 
 		// Prefer drawing canvases directly instead of converting them to images
 		'unicorn/no-canvas-to-image': 'error',
+
+		// Disallow rewriting the message of a caught error before rethrowing it
+		// Wrapping in a new error loses the `code` and type that callers check
+		'unicorn/no-caught-error-message-rewrite': 'off',
 
 		// Disallow chained comparisons such as `a < b < c`
 		'unicorn/no-chained-comparison': 'error',
@@ -387,6 +395,10 @@ export default {
 		// Disallow a magic number as the `depth` argument in `Array#flat(…).`
 		'unicorn/no-magic-array-flat-depth': 'error',
 
+		// Require names for numeric escape sequences in strings and JSX
+		// Mostly hits control characters and BOMs in test fixtures, which read better inline
+		'unicorn/no-magic-escape-sequences': 'off',
+
 		// Disallow manually wrapped comments
 		// Collapses a wrapped comment onto one long line
 		'unicorn/no-manually-wrapped-comments': 'off',
@@ -498,6 +510,10 @@ export default {
 
 		// Disallow `all` as a transition property
 		'unicorn/no-transition-all': 'error',
+
+		// Disallow `for…of` loops over two-element array literals with a single expression statement
+		// Looping over two test cases or event names is clearer than repeating the call
+		'unicorn/no-two-element-array-literal-loop': 'off',
 
 		// Disallow comparing undefined using typeof
 		'unicorn/no-typeof-undefined': 'error',
@@ -799,8 +815,8 @@ export default {
 		'unicorn/prefer-date-now': 'error',
 
 		// Prefer default parameters over reassignment
-		// A default only replaces `undefined`, so turning `value ?? null` or `value || ''` into one changes behaviour
-		'unicorn/prefer-default-parameters': ['error', {
+		// A default only replaces `undefined`, so swapping one in for `??`, `||` or `??=` can change behaviour. Reassignments can't be opted out of, so they only warn
+		'unicorn/prefer-default-parameters': ['warn', {
 			checkFallbackExpressions: false,
 		}],
 
@@ -925,6 +941,10 @@ export default {
 		// Prefer `new Map()` over `Object.fromEntries()` when using the result as a map
 		'unicorn/prefer-map-from-entries': 'error',
 
+		// Prefer reusing the result of `Map#get()` when checking and reading an entry
+		// Only reports when the consumer sets up typed linting
+		'unicorn/prefer-map-get': 'error',
+
 		// Prefer `Math.abs()` over manual absolute value expressions and symmetric range checks
 		'unicorn/prefer-math-abs': 'error',
 
@@ -949,6 +969,10 @@ export default {
 		// Prefer JavaScript modules (ESM) over CommonJS
 		// TODO: enforce as we transition our codebase to ESM
 		'unicorn/prefer-module': 'off',
+
+		// Prefer named character references over numeric references
+		// Picks obscure names, such as `&NegativeMediumSpace;` for a zero-width space
+		'unicorn/prefer-named-character-references': 'off',
 
 		// Prefer using String, Number, BigInt, Boolean, and Symbol directly.
 		'unicorn/prefer-native-coercion-functions': 'error',
@@ -1089,6 +1113,9 @@ export default {
 
 		// Prefer the spread operator over Array.from()
 		'unicorn/prefer-spread': 'error',
+
+		// Prefer `String()` for decimal string conversion of numbers
+		'unicorn/prefer-string-coercion': 'error',
 
 		// Prefer `String#matchAll()` over `RegExp#exec()` loops
 		'unicorn/prefer-string-match-all': 'error',
